@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import "./globals.css";
+export const metadata:Metadata={title:"Hema Harshini Pydimarri | Software & AI Engineering",description:"Software and AI engineering portfolio — intelligent systems, reliable software, projects, experience and engineering evidence.",openGraph:{title:"Hema Harshini Pydimarri | Software & AI Engineering",description:"Explore my engineering projects, skills and experience.",type:"website"}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:"try{document.documentElement.dataset.theme=localStorage.getItem('jade-theme')==='dark'?'dark':'light';document.documentElement.dataset.petals=localStorage.getItem('jade-petals')==='off'?'off':'on';}catch(e){}"}}/></head><body>{children}</body></html>}
