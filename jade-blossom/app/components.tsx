@@ -15,17 +15,37 @@ export function Navigation({detail=false,blossom=false}:{detail?:boolean;blossom
  },[]);
  function toggle(){const d=!dark;setDark(d);document.documentElement.dataset.theme=d?"dark":"light";localStorage.setItem("jade-theme",d?"dark":"light")}
  function togglePetals(){const p=!petals;setPetals(p);document.documentElement.dataset.petals=p?"on":"off";localStorage.setItem("jade-petals",p?"on":"off")}
- const links=[["Experience","experience"],["Projects","projects"],["Skills","skills"],["Achievements","achievements"],["Contact","contact"]];
- return <><header className="header"><nav className="nav wrap">
+ return <><header className="header"><div className="nav wrap">
  <a className="brand" href={blossom||detail?"/blossom/":"/"} aria-label="Home">hema<span>.</span></a>
- <div className={"navlinks "+(open?"open":"")}>{links.map(([label,id])=><a key={id} href={(detail?"/blossom/":"")+"#"+id} onClick={()=>setOpen(false)}>{label}</a>)}</div>
+ <SectionNavigation className={"navlinks "+(open?"open":"")} ariaLabel="Main navigation" basePath={detail?"/blossom/":""} onNavigate={()=>setOpen(false)}/>
  <div className="navend">
  <a className="edition-switch" href="/" aria-label="Switch to B&W edition">B&W edition <ArrowUpRight size={13}/></a>
  <button className="icon-button petal-toggle" onClick={togglePetals} aria-pressed={petals} aria-label={petals?"Disable petal animations":"Enable petal animations"} title={petals?"Disable petal animations":"Enable petal animations"}><Flower2 size={18}/></button>
  <button className="icon-button" onClick={toggle} aria-label={dark?"Switch to light mode":"Switch to dark mode"} title={dark?"Spring Dawn (light)":"Moonlit Blossom (dark)"}>{dark?<Sun size={19}/>:<Moon size={19}/>}</button>
  <a className="nav-resume" href="/Hema_Harshini_Resume.pdf" target="_blank" rel="noreferrer">Résumé <ArrowUpRight size={15}/></a>
  <button className="icon-button mobile-toggle" aria-expanded={open} aria-label="Toggle navigation" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div>
- </nav></header><PetalTrail enabled={petals}/></>
+ </div></header><PetalTrail enabled={petals}/></>
+}
+const sectionLinks=[["Experience","experience"],["Projects","projects"],["Skills","skills"],["Achievements","achievements"],["Contact","contact"]];
+export function SectionNavigation({className,ariaLabel,basePath="",onNavigate}:{className?:string;ariaLabel:string;basePath?:string;onNavigate?:()=>void}){
+ const [active,setActive]=useState("");
+ useEffect(()=>{
+  if(basePath)return;
+  const sections=sectionLinks.map(([,id])=>document.getElementById(id)).filter((section):section is HTMLElement=>section!==null);
+  if(!sections.length)return;
+  let frame=0;
+  const update=()=>{
+   if(frame)cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+    const marker=window.innerHeight*.28;
+    const current=sections.filter(section=>section.getBoundingClientRect().top<=marker).at(-1);
+    setActive(current?.id??"");
+   });
+  };
+  update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);
+  return ()=>{if(frame)cancelAnimationFrame(frame);window.removeEventListener("scroll",update);window.removeEventListener("resize",update)};
+ },[basePath]);
+ return <nav className={className} aria-label={ariaLabel}>{sectionLinks.map(([label,id])=><a key={id} href={basePath+"#"+id} className={active===id?"active":undefined} aria-current={active===id?"location":undefined} onClick={onNavigate}>{label}</a>)}</nav>;
 }
 export function Socials(){return <div className="socials"><a href="https://github.com/hemaharshini-dev" target="_blank" rel="noreferrer"><Github size={17}/> GitHub <ArrowUpRight size={13}/></a><a href="https://www.linkedin.com/in/hema-harshini-pydimarri/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn <ArrowUpRight size={13}/></a><a href="https://leetcode.com/u/Hema_Harshini_Pydimarri/" target="_blank" rel="noreferrer"><Code2 size={17}/> LeetCode <ArrowUpRight size={13}/></a></div>}
 const categories=["All","AI & Retrieval","Agentic AI","Systems & Security","Full Stack"];

@@ -1,11 +1,11 @@
 import {ArrowUpRight,ArrowDown} from "lucide-react";
-import {Socials,Experience,Skills,Achievements,Contact} from "./components";
+import {SectionNavigation,Socials,Experience,Skills,Achievements,Contact} from "./components";
 import {MonochromeWork} from "./mono-work";
 import styles from "./monochrome.module.css";
 
 export default function Home(){
  return <div className={styles.page} id="top">
-  <header className={styles.nav}><a className={styles.brand} href="#top">hema<span>.</span></a><nav aria-label="Main navigation"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></nav><div className={styles.navEnd}><details className={styles.mobileNav}><summary><span>MENU</span><i/></summary><nav aria-label="Mobile navigation"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></nav></details><a className={styles.edition} href="/blossom/">Blossom edition <ArrowUpRight size={14}/></a></div></header>
+  <header className={styles.nav}><a className={styles.brand} href="#top">hema<span>.</span></a><SectionNavigation ariaLabel="Main navigation"/><div className={styles.navEnd}><details className={styles.mobileNav}><summary><span>MENU</span><i/></summary><SectionNavigation ariaLabel="Mobile navigation"/></details><a className={styles.edition} href="/blossom/">Blossom edition <ArrowUpRight size={14}/></a></div></header>
   <main>
    <section className={styles.hero}>
     <div className={styles.heroCopy}><p className={styles.kicker}><span/> Software · AI · Systems</p><h1>Hema Harshini <em>Pydimarri.</em></h1><p className={styles.description}>Computer science undergraduate building intelligent systems, reliable software and useful products.</p><p className={styles.context}>Hyderabad, India <span>·</span> Class of 2027</p><div className={styles.actions}><a className={styles.primary} href="#projects">Explore my work <ArrowDown size={16}/></a><a className={styles.resume} href="/Hema_Harshini_Resume.pdf" target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={15}/></a></div><Socials/></div>

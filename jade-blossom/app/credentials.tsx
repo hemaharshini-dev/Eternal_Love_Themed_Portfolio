@@ -34,6 +34,5 @@ export function OpenSource(){
    <article className="contribution"><div className="contribution-icon"><GitPullRequest size={21}/></div><div><h4>Pybe · Vicharanashala, IIT Ropar</h4><p>Python secrets module case study for secure random token generation.</p><a className="evidence-link" href="https://github.com/vicharanashala/pybe/pull/177" target="_blank" rel="noreferrer">View pull request #177 <ArrowUpRight size={14}/></a></div></article>
    <article className="contribution"><div className="contribution-icon"><GitCommitHorizontal size={21}/></div><div><h4>The Algorithms — Python</h4><p>Code contribution recorded in my Python repository fork.</p><a className="evidence-link" href="https://github.com/hemaharshini-dev/Python/commit/544f48ff34492eba4cf452fca3eba7bdff1cda5c" target="_blank" rel="noreferrer">View commit <ArrowUpRight size={14}/></a></div></article>
   </div>
-  <p className="contribution-extra">Also a GirlScript Summer of Code contributor.</p>
  </section>
 }

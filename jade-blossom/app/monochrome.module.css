@@ -88,3 +88,6 @@
 .primary:hover{color:#000!important;background:#fff;transform:translateY(-2px);text-shadow:0 0 1px #000,0 0 6px #0003;box-shadow:0 0 0 1px #fff,0 0 20px #fff3}
 .primary:hover::before{opacity:1;transform:translateX(30%)}
 .primary svg,.primary{isolation:isolate}
+.nav nav[aria-label="Main navigation"] a.active{position:relative;color:#fff;font-weight:700}
+.nav nav[aria-label="Main navigation"] a.active::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:1px;background:#fff}
+.mobileNav[open] nav[aria-label="Mobile navigation"] a.active{padding-left:10px;border-left:1px solid #fff;color:#fff}
